@@ -1,0 +1,25 @@
+# Node.js dependencies
+node_modules/
+
+# Logs
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Runtime files
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# dotenv environment files
+.env
+
+# MacOS system files
+.DS_Store
+
+# Docker volumes
+db_data/
+
+# VSCode editor settings
+.vscode/
