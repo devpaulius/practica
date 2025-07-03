@@ -9,10 +9,10 @@ const connection = mysql.createConnection({
 
 connection.connect(err => {
     if (err) {
-        console.error('Nepavyko prisijungti prie DB:', err);
+        console.error('Something went wrong:', err);
         return;
     }
-    console.log('Prisijungta prie MySQL DB');
+    console.log('MySQL is working!');
 });
 
 module.exports = connection;
