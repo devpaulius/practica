@@ -24,12 +24,12 @@ CREATE TABLE IF NOT EXISTS event (
     description TEXT,
     event_date DATETIME NOT NULL,
     location VARCHAR(255) NOT NULL,
-    image_url VARCHAR(255),
+    image_url VARCHAR(5000),
     category_id INT,
     user_id INT,
     is_approved BOOLEAN DEFAULT FALSE,
-    FOREIGN KEY (category_id) REFERENCES category(id),
-    FOREIGN KEY (user_id) REFERENCES user(id)
+    FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE SET NULL,
+    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
 );
 
 -- Rating table
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS rating (
     event_id INT,
     user_id INT,
     rating INT CHECK (rating BETWEEN 1 AND 5),
-    FOREIGN KEY (event_id) REFERENCES event(id),
-    FOREIGN KEY (user_id) REFERENCES user(id),
+    FOREIGN KEY (event_id) REFERENCES event(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE,
     UNIQUE (event_id, user_id)
 );

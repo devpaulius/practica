@@ -1,18 +1,22 @@
 const mysql = require('mysql');
 
-const connection = mysql.createConnection({
+const pool = mysql.createPool({
+    connectionLimit: 10,
     host: '127.0.0.1',
     user: 'sql_user',
     password: 'sql_pwd',
-    database: 'events'
+    database: 'events',
+    charset: 'utf8mb4',
+    timezone: 'Z'
 });
 
-connection.connect(err => {
+pool.getConnection((err, connection) => {
     if (err) {
-        console.error('Something went wrong:', err);
+        console.error('Database connection error:', err);
         return;
     }
-    console.log('MySQL is working!');
+    console.log('Connected to MySQL database.');
+    connection.release();
 });
 
-module.exports = connection;
+module.exports = pool;
