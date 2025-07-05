@@ -23,7 +23,6 @@ function authenticateToken(req, res, next) {
     });
 }
 
-// Get approved events with optional filtering
 router.get('/events', (req, res) => {
     const { category, date } = req.query;
     let sql = `

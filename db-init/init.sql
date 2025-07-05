@@ -42,3 +42,13 @@ CREATE TABLE IF NOT EXISTS rating (
     FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE,
     UNIQUE (event_id, user_id)
 );
+
+INSERT INTO `user` 
+(`id`, `username`, `password`, `email`, `role`, `is_blocked`) 
+VALUES 
+(NULL, 'admin', '$2b$10$sxxOVVI/HWfo2CQd93OxDOfBL8Nc9/jnPxMVG0YcYRXNIBtthSGTa', 'admin@domain.com', 'admin', '0');
+
+INSERT INTO `user` 
+(`id`, `username`, `password`, `email`, `role`, `is_blocked`) 
+VALUES 
+(NULL, 'user', '$2b$10$sxxOVVI/HWfo2CQd93OxDOfBL8Nc9/jnPxMVG0YcYRXNIBtthSGTa', 'user@domain.com', 'user', '0');
